@@ -181,10 +181,17 @@ def solve(data):
     feats = [features(g, med_ratio) for g in elig]
     lz = znorm([score_linear(x) for x in feats])
     gz = znorm([score_gbdt(x) for x in feats])
-    rz = znorm([x[21] for x in feats])
+
+    def final_score(i):
+        g = elig[i]
+        dv = get_active_dv(g)
+        days = g.get("days_since_release", len(dv))
+        early_fade = -0.25 if (days <= 5 and len(dv) >= 2 and dv[-1] < dv[-2]) else 0.0
+        return 0.35 * lz[i] + 0.65 * gz[i] + early_fade
+
     scored = sorted(
         range(len(elig)),
-        key=lambda i: (-(0.25 * lz[i] + 0.75 * gz[i] + 0.10 * rz[i]), elig[i]["id"]),
+        key=lambda i: (-final_score(i), elig[i]["id"]),
     )
     return [elig[i]["id"] for i in scored[:limit]]
 
