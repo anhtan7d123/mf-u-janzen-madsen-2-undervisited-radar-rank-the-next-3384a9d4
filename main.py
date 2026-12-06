@@ -181,9 +181,10 @@ def solve(data):
     feats = [features(g, med_ratio) for g in elig]
     lz = znorm([score_linear(x) for x in feats])
     gz = znorm([score_gbdt(x) for x in feats])
+    rz = znorm([x[21] for x in feats])
     scored = sorted(
         range(len(elig)),
-        key=lambda i: (-(0.45 * lz[i] + 0.55 * gz[i]), elig[i]["id"]),
+        key=lambda i: (-(0.25 * lz[i] + 0.75 * gz[i] + 0.10 * rz[i]), elig[i]["id"]),
     )
     return [elig[i]["id"] for i in scored[:limit]]
 
