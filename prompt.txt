@@ -24,3 +24,4 @@ IMPORTANT REQUIREMENTS FOR MAKE.FUN VERIFICATION & QUALITY:
 2. Do NOT stop at the first passing baseline: compare your score against `../kit/baselines/` (when present), optimize your algorithm/UI over at least 2-3 revision turns, and run `grade-local` twice consecutively to verify 100% deterministic output.
 3. You MUST directly author and modify the entrypoint (e.g. main.ts / main.py) yourself using your file write/edit tools.
 4. You MUST revise/refine the entrypoint or solution file across at least 2 separate assistant turns so the transcript shows iterative authoring.
+5. You MUST include brief explanatory text in at least 5 separate assistant turns (turns that only call tools do not count toward `thinking_turns`).
